@@ -1,0 +1,106 @@
+{
+ "title": "Euclidean rings of integers and Euclidean ideal classes from the Lean-verified extended Riemann hypothesis",
+ "upload_type": "publication",
+ "publication_type": "preprint",
+ "description": "<p><strong>Unrefereed research candidate.</strong> Euclidean rings of integers and Euclidean ideal classes from the Lean-verified extended Riemann hypothesis: Weinberger&#x27;s Euclidean theorem, unconditionally.</p><p><strong>Context.</strong> Weinberger (1973) proved, assuming generalized Riemann hypotheses, that the ring of integers of a number field with infinitely many units is Euclidean if and only if it is a principal ideal domain. Lenstra (1977) extended this to rings of S-integers with at least two places in S and determined the smallest Euclidean algorithm, and stated (1979) the analogue for Euclidean ideal classes. Each result assumes the Riemann hypothesis for the Dedekind zeta functions of the Kummer fields K(zeta_n, W^(1/n)). In December 2026 Alpöge, an anonymous collaborator and Claude released a Lean proof of the extended Riemann hypothesis (ERH) for the Dedekind zeta function of every number field.</p><p><strong>Results.</strong> (1) Theorem A (Weinberger; Lenstra 9.1): if #S &gt;= 2 and R_S is a principal ideal domain, then R_S is Euclidean, with smallest algorithm theta(x) = sum over primes p outside S of ord_p(x) n_p (n_p = 1 if the S-units map onto (R_S/p)^*, otherwise 2). In particular, if K is neither Q nor imaginary quadratic, O_K is Euclidean if and only if it is a principal ideal domain. (2) Theorem B (Lenstra 2.2, for S = S_infinity): if O_K has infinitely many units, a nonzero ideal is Euclidean if and only if its class generates the class group; so O_K has a Euclidean ideal if and only if the class group is cyclic. (3) Theorem 1: the generalized Artin primitive-root density of Cooke-Weinberger and Lenstra over a number field, proved here directly from the Lean statement (Hooley&#x27;s argument over K, with Lagarias-Odlyzko). All three hold relative to the Lean proof.</p><p><strong>Related work.</strong> Earlier unconditional results covered special families: Harper and Murty (2004), Murty and Petersen (2013), Grobner (arXiv 2610.24900, totally real abelian fields of class number one) and Blem (Zenodo, 2026, solvable fields of prime degree). A dated prior-art sweep of 22 December 2026 found no earlier claim of the general theorem. No priority is claimed and no new idea is claimed: the content is the check that the published hypotheses are exactly covered by the Lean statement, a written proof of the analytic input that the literature takes from Cooke and Weinberger, and a proof of Lenstra&#x27;s Euclidean ideal class theorem via Graves&#x27;s unconditional criterion.</p><p><strong>Scope.</strong> The theorems are unconditional only relative to the correctness of the external Lean development (github.com/AndrewVSutherland/alpoge-anon-claude, commit d4095ece07abc1a29b3b774a14932f72dc158b13), which was not rebuilt here, and the fidelity of its statement to the classical ERH. Weinberger 1973 and Cooke-Weinberger 1975 were not read; the note does not depend on them, and the Cooke-Weinberger division-chain theorems are not claimed. Theorem B is proved for S = S_infinity only.</p><p><strong>Assurance.</strong> Written with AI assistance and checked internally, including an adversarial review of the written proofs by a separate AI model (six minor, fixable gaps, all fixed). Not peer reviewed; the proofs are not formalised; the numerical illustration is not evidence.</p><p><strong>Author and licences.</strong> Author: Anonymous. Text and data: CC0-1.0. Original code: MIT. Fonts embedded in the PDF, the quoted Lean statement and cited works keep their own terms.</p>",
+ "creators": [
+  {
+   "name": "Anonymous"
+  }
+ ],
+ "access_right": "open",
+ "license": "cc-zero",
+ "version": "0.1.0-candidate",
+ "publication_date": "2026-12-22",
+ "keywords": [
+  "Euclidean ring",
+  "Euclidean algorithm",
+  "ring of integers",
+  "principal ideal domain",
+  "Euclidean ideal class",
+  "extended Riemann hypothesis",
+  "Artin primitive root conjecture",
+  "Kummer fields",
+  "Lean",
+  "algebraic number theory"
+ ],
+ "notes": "Text and data CC0-1.0; original code MIT (see LICENSE). External sources keep their own terms.",
+ "related_identifiers": [
+  {
+   "identifier": "https://github.com/ipitchford/euclidean-rings-of-integers-unconditional/tree/v0.1.0-candidate",
+   "relation": "isSupplementTo",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://evidencepress.org/releases/euclidean-rings-of-integers-unconditional/",
+   "relation": "isDocumentedBy",
+   "scheme": "url"
+  },
+  {
+   "identifier": "10.1080/00927877508822057",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1016/j.jnt.2012.12.016",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.4153/CJM-2004-003-9",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.4153/CJM-2004-004-5",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1007/BF01389788",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1112/S0025579300004708",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1090/S0002-9939-2012-11327-9",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.7169/facm/1229619657",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1016/0021-8693(71)90110-4",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1007/BF02698692",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1090/pspum/024/0337902",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.5281/zenodo.23373238",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "https://github.com/AndrewVSutherland/alpoge-anon-claude/tree/d4095ece07abc1a29b3b774a14932f72dc158b13",
+   "relation": "requires",
+   "scheme": "url"
+  }
+ ],
+ "doi": "10.5281/zenodo.25540640"
+}

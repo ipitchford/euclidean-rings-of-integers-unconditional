@@ -1,0 +1,181 @@
+{
+ "schemaVersion": "1.0",
+ "provenance": "Compiled 22 December 2026 for 0.1.0-candidate from the note and the prior-art sweep of 22 December 2026. It records scrutiny performed, not historical priority; a negative search is not proof of novelty.",
+ "contributionMap": [
+  {
+   "claim": "Theorem A: if #S >= 2 and R_S is a principal ideal domain, then R_S is Euclidean with smallest algorithm sum ord_p(x) n_p; in particular O_K with infinitely many units is Euclidean iff it is a PID (relative to the Lean ERH)",
+   "unit": "statement",
+   "paperLocation": "Section 1 (Theorem A); proof in Section 4",
+   "searches": [
+    {
+     "date": "2026-12-22",
+     "corpus": "prior-art sweep of 22 December 2026: the Alpöge-Anonymous-Claude release (readable edition at d4095ece, whole tree including compressed explorer data), related Lean repositories, arXiv API, Hexagon, Zenodo, GitHub repository and code search, openai/math CONTENTS.md, OpenAlex citers since June 2025 of Weinberger 1973, Lenstra 1977 and 1979, Cooke-Weinberger 1975 and Harper-Murty 2004",
+     "query": "Weinberger Euclidean; Euclidean GRH/ERH; Euclidean \"Riemann hypothesis\"; Euclidean unconditional; Lenstra Euclidean; IsEuclidean ERH; EuclideanDomain NumberField"
+    },
+    {
+     "date": "2026-12-22",
+     "corpus": "Evidence Press catalogue (feed.json, 438 releases), 22 December 2026",
+     "query": "Euclidean ring/domain/algorithm/ideal; Weinberger; Lenstra"
+    }
+   ],
+   "closestPriorWork": "Weinberger 1973 and Lenstra 1977 Theorem (9.1), both under GRH; unconditional special families: Harper-Murty 2004, Murty-Petersen 2013, Grobner arXiv 2610.24900v3 (totally real abelian), Blem Zenodo 23373238 (solvable prime degree)",
+   "verdict": "partially-known-cited",
+   "verdictNote": "known under generalized Riemann hypotheses and cited; the unconditional deduction from the Lean ERH statement was not found in the dated sweep (a negative search of limited scope is not proof of novelty); no priority claim"
+  },
+  {
+   "claim": "Theorem B: for O_K^* infinite, a nonzero ideal c is Euclidean iff [c] generates Cl_K (S = S_infinity; relative to the Lean ERH)",
+   "unit": "statement",
+   "paperLocation": "Section 1 (Theorem B); proof in Section 5",
+   "searches": [
+    {
+     "date": "2026-12-22",
+     "corpus": "prior-art sweep of 22 December 2026: the Alpöge-Anonymous-Claude release (readable edition at d4095ece, whole tree including compressed explorer data), related Lean repositories, arXiv API, Hexagon, Zenodo, GitHub repository and code search, openai/math CONTENTS.md, OpenAlex citers since June 2025 of Weinberger 1973, Lenstra 1977 and 1979, Cooke-Weinberger 1975 and Harper-Murty 2004",
+     "query": "\"Euclidean ideal\"; Euclidean ideal class; Lenstra Euclidean ideal classes; Graves Euclidean ideals"
+    }
+   ],
+   "closestPriorWork": "Lenstra 1979 Proposition (2.2), under GRH with the proof only indicated; Graves 2013 Theorem 2 (unconditional criterion)",
+   "verdict": "partially-known-cited",
+   "verdictNote": "known under generalized Riemann hypotheses and cited; the unconditional deduction from the Lean ERH statement was not found in the dated sweep (a negative search of limited scope is not proof of novelty); no priority claim; the written proof combining Theorem 1 with Graves 2013 is supplied here"
+  },
+  {
+   "claim": "Theorem 1: natural density of primes with Frobenius in C at which a finitely generated W of positive rank generates (O_K/p)^* equals Lenstra's density a, with error O(x log log x/log^2 x) for F = K, C = {id}, assuming the Lean ERH",
+   "unit": "statement",
+   "paperLocation": "Section 1 (Theorem 1); proof in Sections 2-3",
+   "searches": [
+    {
+     "date": "2026-12-22",
+     "corpus": "prior-art sweep of 22 December 2026: the Alpöge-Anonymous-Claude release (readable edition at d4095ece, whole tree including compressed explorer data), related Lean repositories, arXiv API, Hexagon, Zenodo, GitHub repository and code search, openai/math CONTENTS.md, OpenAlex citers since June 2025 of Weinberger 1973, Lenstra 1977 and 1979, Cooke-Weinberger 1975 and Harper-Murty 2004",
+     "query": "Artin primitive root number field unconditional; Kummer ERH Lean; Hooley number field"
+    }
+   ],
+   "closestPriorWork": "Cooke-Weinberger 1975 Theorem 1.1 and Lenstra 1977 Theorem (3.1), under GRH; Hooley 1967 over Q; the Lean companion bridges derive Hooley's result over Q",
+   "verdict": "partially-known-cited",
+   "verdictNote": "known under generalized Riemann hypotheses and cited; the unconditional deduction from the Lean ERH statement was not found in the dated sweep (a negative search of limited scope is not proof of novelty); no priority claim"
+  },
+  {
+   "claim": "Method: Hooley's four-range argument over a number field, with Lagarias-Odlyzko effective Chebotarev for the trivial extension of each Kummer field (needing only RH for Dedekind zeta functions), Lenstra's unconditional algebra and Graves's criterion",
+   "unit": "method",
+   "paperLocation": "Sections 2-5",
+   "searches": [
+    {
+     "date": "2026-12-22",
+     "corpus": "prior-art sweep of 22 December 2026: the Alpöge-Anonymous-Claude release (readable edition at d4095ece, whole tree including compressed explorer data), related Lean repositories, arXiv API, Hexagon, Zenodo, GitHub repository and code search, openai/math CONTENTS.md, OpenAlex citers since June 2025 of Weinberger 1973, Lenstra 1977 and 1979, Cooke-Weinberger 1975 and Harper-Murty 2004",
+     "query": "Hooley Artin number field effective Chebotarev Lagarias-Odlyzko Euclidean"
+    }
+   ],
+   "closestPriorWork": "Hooley 1967; Cooke-Weinberger 1975; Lenstra 1977; Lagarias-Odlyzko 1977; Serre 1981",
+   "verdict": "known-cited",
+   "verdictNote": "standard method, cited; no new idea is claimed"
+  }
+ ],
+ "sourcesReadInFull": [
+  {
+   "citation": "H. W. Lenstra, Jr., On Artin's conjecture and Euclid's algorithm in global fields, Invent. Math. 42 (1977) 201-224",
+   "usedFor": "hypotheses of Theorems (3.1) and (9.1); unconditional facts (2.5), (4.1), (5.x), (9.11)-(9.15); Lemma (3.2)",
+   "readWhat": "in full (author's copy)",
+   "evidenceLocator": "https://doi.org/10.1007/BF01389788",
+   "date": "2026-12-22"
+  },
+  {
+   "citation": "H. W. Lenstra, Jr., Euclidean ideal classes, Astérisque 61 (1979) 121-131",
+   "usedFor": "Proposition (2.2) and its hypothesis; Theorem (1.6)",
+   "readWhat": "in full",
+   "evidenceLocator": "Astérisque 61 (1979)",
+   "date": "2026-12-22"
+  },
+  {
+   "citation": "H. Graves, Growth results and Euclidean ideals, J. Number Theory 133 (2013) 2756-2769; arXiv:1008.2479",
+   "usedFor": "Theorem 2, the unconditional criterion used for Theorem B",
+   "readWhat": "Theorem 2 and its hypotheses (arXiv version)",
+   "evidenceLocator": "https://doi.org/10.1016/j.jnt.2012.12.016",
+   "date": "2026-12-22"
+  },
+  {
+   "citation": "H. Grobner, All totally real abelian number fields of class number one are Euclidean, arXiv:2610.24900 (v1-v3)",
+   "usedFor": "closest prior work and its remark on the hypotheses needed",
+   "readWhat": "all three versions",
+   "evidenceLocator": "https://arxiv.org/abs/2610.24900",
+   "date": "2026-12-22"
+  },
+  {
+   "citation": "Alpöge-Anonymous-Claude release, readable edition, statements/ExtendedRiemannHypothesis.lean and VERIFICATION.md at d4095ece07abc1a29b3b774a14932f72dc158b13",
+   "usedFor": "the exact Lean statement and its reported checks",
+   "readWhat": "statement file, proof entry point, VERIFICATION.md rows for the statement, Mathlib definition of dedekindZeta",
+   "evidenceLocator": "https://github.com/AndrewVSutherland/alpoge-anon-claude",
+   "date": "2026-12-22"
+  },
+  {
+   "citation": "P. Moree, survey of Artin's primitive root conjecture; F. Lemmermeyer, 1989 thesis (arXiv:2608.23216)",
+   "usedFor": "reported hypotheses of Weinberger 1973 and Cooke-Weinberger 1975",
+   "readWhat": "Moree pp. 31-32 and 42 (Theorems 4 and 6); Lemmermeyer (0.14)",
+   "evidenceLocator": "https://arxiv.org/abs/2608.23216",
+   "date": "2026-12-22"
+  }
+ ],
+ "limitationTriage": [
+  {
+   "limitation": "The theorems depend on the correctness and statement fidelity of the external Lean ERH proof, which was not rebuilt here",
+   "closingQuestion": "Does the Lean project build at the cited commit with only the standard axioms?",
+   "triedOrSearched": "statement text and Mathlib definition of dedekindZeta checked; the edition's VERIFICATION.md reports all checks passing",
+   "estimatedCost": "a full Lean build of a very large project",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "external development; outside this note",
+   "whyNotClosedNow": "Section 7"
+  },
+  {
+   "limitation": "Weinberger 1973 and Cooke-Weinberger 1975 were not read",
+   "closingQuestion": "Do their hypotheses match those reported by Lenstra 1977 and the surveys?",
+   "triedOrSearched": "hypotheses recorded from Lenstra 1977 and the surveys of Moree and Lemmermeyer; the note does not depend on either paper",
+   "estimatedCost": "library access to both papers",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "the note re-proves the only input it takes from them",
+   "whyNotClosedNow": "Sections 1 and 7"
+  },
+  {
+   "limitation": "Division-chain theorems of Cooke-Weinberger are not claimed",
+   "closingQuestion": "Do they follow from the Lean ERH in the same way?",
+   "triedOrSearched": "not checked",
+   "estimatedCost": "reading Cooke-Weinberger 1975 in full",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "needs the source",
+   "whyNotClosedNow": "Section 7"
+  },
+  {
+   "limitation": "Theorem B is proved for S = S_infinity only",
+   "closingQuestion": "Does Lenstra (2.2) hold for general S relative to the Lean ERH?",
+   "triedOrSearched": "Graves's criterion is stated for O_K",
+   "estimatedCost": "an S-integer version of Graves's criterion",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "separate research question",
+   "whyNotClosedNow": "Section 7"
+  },
+  {
+   "limitation": "Not peer reviewed; proofs not formalised; checks are internal and AI-assisted",
+   "closingQuestion": "Can a specialist referee confirm the argument, or a formalisation link Theorem A to the Lean statement?",
+   "triedOrSearched": "adversarial review of the written proofs by a separate AI model; six minor gaps fixed",
+   "estimatedCost": "weeks of specialist reading or a formalisation project",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "needs external effort",
+   "whyNotClosedNow": "outside this release"
+  }
+ ],
+ "extensionScout": {
+  "by": "research coordinator, with AI-assisted review",
+  "date": "2026-12-22",
+  "proposals": [
+   "extend to Lenstra's S-integer theorem with the smallest algorithm",
+   "add Lenstra's Euclidean ideal class theorem",
+   "check whether a quasi-Riemann hypothesis would suffice"
+  ],
+  "actions": [
+   "Theorem A covers Lenstra (9.1) in full generality",
+   "Theorem B proves Lenstra (2.2) for S = S_infinity via Graves 2013",
+   "Remark 6 explains why a zero-free strip does not suffice for this route"
+  ]
+ }
+}

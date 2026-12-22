@@ -1,0 +1,6 @@
+X = 200000: split primes 8940, eps primitive at 3362 (0.3761)
+  q = 1 mod 8: 0/2195 = 0.0000
+  q = 3 mod 8: 1651/2250 = 0.7338
+  q = 5 mod 8: 1711/2246 = 0.7618
+  q = 7 mod 8: 0/2249 = 0.0000
+self-checks passed

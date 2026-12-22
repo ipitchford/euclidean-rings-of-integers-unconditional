@@ -1,0 +1,406 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,amsmath,mathtools}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{2227}{\ensuremath{\wedge}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\OK}{\mathcal{O}_K}
+\newcommand{\p}{\mathfrak{p}}
+\newcommand{\Pp}{\mathfrak{P}}
+\newcommand{\N}{\mathrm{N}}
+\newcommand{\Gal}{\mathrm{Gal}}
+\newcommand{\Li}{\mathrm{Li}}
+
+\title[Weinberger's theorem from the Lean extended Riemann hypothesis]{Euclidean rings of integers and Euclidean ideal classes\\ from the Lean-verified extended Riemann hypothesis}
+\author{Anonymous}
+\date{22 December 2026 {\small\(\cdot\) doi:\,\href{https://doi.org/10.5281/zenodo.25540640}{10.5281/zenodo.25540640} \(\cdot\) version 0.1.0-candidate}}
+
+\begin{document}
+
+\begin{abstract}
+Weinberger (1973) proved, assuming generalized Riemann hypotheses, that the ring of integers of a number field
+with infinitely many units is Euclidean if and only if it is a principal ideal domain. Lenstra (1977) extended
+this to rings of $S$-integers with $\#S\ge 2$ and determined the smallest Euclidean algorithm, and stated (1979)
+the analogue for Euclidean ideal classes. In each case the hypothesis is the Riemann hypothesis for the Dedekind
+zeta functions of the Kummer fields $K(\zeta_n,W^{1/n})$. In December 2026 Alp\"oge, an anonymous collaborator
+and Claude released a Lean proof of the extended Riemann hypothesis for the Dedekind zeta function of every
+number field. We record the consequences: the three theorems above hold unconditionally, relative to that
+formal proof. We re-prove from the Lean statement the one analytic input (Hooley's argument over a number
+field) that the literature takes from Cooke and Weinberger, and we supply a proof of Lenstra's Euclidean ideal
+class theorem by combining it with an unconditional criterion of Graves. Nothing here is refereed; the result
+depends on the correctness and the statement fidelity of the Lean development.
+\end{abstract}
+
+\maketitle
+\sloppy
+
+\section{Statements}
+
+Let $K$ be a number field, $S$ a set of places of $K$ containing the set $S_\infty$ of archimedean places, and
+$R_S=\{x\in K:\ \mathrm{ord}_\p(x)\ge 0\ \text{for all}\ \p\notin S\}$ the ring of $S$-integers. A domain $R$
+is \emph{Euclidean} if there is a map $\psi\colon R\setminus\{0\}\to\Z_{\ge0}$ such that for all $b,c\in R$,
+$c\neq0$, there are $q,r\in R$ with $b=qc+r$ and $r=0$ or $\psi(r)<\psi(c)$. A Euclidean domain is a principal
+ideal domain (PID). For $\p\notin S$ put $n_\p=1$ if the reduction map $R_S^\times\to(R_S/\p)^\times$ is
+surjective and $n_\p=2$ otherwise.
+
+\begin{theoremA}[Weinberger, Lenstra; unconditional relative to the Lean ERH]
+Suppose $\#S\ge2$ and $R_S$ is a principal ideal domain. Then $R_S$ is Euclidean, and its smallest Euclidean
+algorithm is
+\[
+\theta(x)=\sum_{\p\notin S}\mathrm{ord}_\p(x)\,n_\p\qquad(x\in R_S\setminus\{0\}).
+\]
+In particular, if $\OK^\times$ is infinite (that is, $K$ is neither $\Q$ nor imaginary quadratic), then $\OK$ is
+Euclidean if and only if it is a principal ideal domain.
+\end{theoremA}
+
+For $S=S_\infty$ and class number one this is Weinberger's theorem \cite{We73} (with a different, non-minimal
+algorithm); in the stated generality it is Lenstra's Theorem (9.1) \cite{Le77}, both under generalized Riemann
+hypotheses. Following Lenstra \cite{Le79}, a nonzero fractional ideal $\mathfrak c$ of $\OK$ is \emph{Euclidean}
+if there is a map $\psi$ from the set $E$ of fractional ideals containing $\OK$ to a well-ordered set such that
+for every $\mathfrak b\in E$ and every $x\in\mathfrak b\mathfrak c\setminus\mathfrak c$ there is $z\in x+\mathfrak c$
+with $\psi(\mathfrak b\mathfrak c z^{-1})<\psi(\mathfrak b)$; this depends only on the class $[\mathfrak c]$, and
+$\mathfrak c$ is Euclidean for $\mathfrak c=\OK$ exactly when $\OK$ is Euclidean.
+
+\begin{theoremB}[Lenstra; unconditional relative to the Lean ERH]
+Suppose $\OK^\times$ is infinite and let $\mathfrak c$ be a nonzero ideal of $\OK$. Then $\mathfrak c$ is
+Euclidean if and only if $[\mathfrak c]$ generates the class group $\mathrm{Cl}_K$. In particular $\OK$ has a
+Euclidean ideal if and only if $\mathrm{Cl}_K$ is cyclic.
+\end{theoremB}
+
+This is Lenstra's Proposition (2.2) in \cite{Le79} for $S=S_\infty$, stated there under the Riemann hypothesis
+for the zeta functions of $K(\zeta_n,R^{\times 1/n})$ with the proof only indicated. The direction ``Euclidean
+$\Rightarrow$ generates'' is unconditional \cite[Thm.~(1.6)]{Le79}.
+
+Both theorems rest on the following density theorem, a case of the generalized Artin conjecture of Cooke and
+Weinberger \cite{CW75} and Lenstra \cite{Le77}. Let $W\subset K^\times$ be a finitely generated subgroup whose rank
+modulo torsion is $r\ge1$; let $F/K$ be a finite Galois extension and $C\subset\Gal(F/K)$ a union of conjugacy
+classes. For a prime $\ell$ put $L_\ell=K(\zeta_\ell,W^{1/\ell})$ and, for squarefree $n$, $L_n$ the compositum of
+the $L_\ell$, $\ell\mid n$. Let $M=M(K,F,C,W)$ be the set of finite primes $\p$ of $K$ with
+$(\p,F/K)\subset C$, $\mathrm{ord}_\p(w)=0$ for all $w\in W$, and $W\to(\OK/\p)^\times$ surjective. Put
+\[
+a_n=\frac{\#\{\sigma\in\Gal(F L_n/K):\ \sigma|_F\in C,\ \sigma|_{L_\ell}\neq\mathrm{id}\ \text{for all}\ \ell\mid n\}}{[FL_n:K]},
+\qquad a=\lim_n a_n ,
+\]
+the limit over squarefree $n$ ordered by divisibility (the sequence is non-increasing \cite[(2.1)]{Le77}).
+
+\begin{theorem}\label{thm:density}
+Assume the Lean statement $\mathrm{ERH}$ of \S\ref{sec:input}. Then $M(K,F,C,W)$ has natural density $a$:
+$\#\{\p\in M:\ \N\p\le x\}=a\,\Li(x)+o(x/\log x)$. When $F=K$ and $C=\{\mathrm{id}\}$,
+$a=\sum_{n}\mu(n)/[L_n:K]$ and the error term is $O_{K,W}(x\log\log x/\log^2x)$.
+\end{theorem}
+
+Under GRH this is \cite[Thm.~1.1]{CW75} (for $F=K$, $C=\{\mathrm{id}\}$) and \cite[Thm.~(3.1)]{Le77} (in
+general, by Dirichlet density). We have not read \cite{We73} or \cite{CW75}; the proof below does not use
+them.
+
+\section{The analytic input}\label{sec:input}
+
+The Alp\"oge--Anonymous--Claude release \cite{AAC} contains the following Lean statement
+(\texttt{statements/ExtendedRiemannHypothesis.lean}), proved in project 14:
+\begin{verbatim}
+def Statement : Prop :=
+  ∀ (F : Type) [Field F] [NumberField F],
+    ∃ Z : ℂ → ℂ, Differentiable ℂ Z ∧
+      (∀ s : ℂ, 1 < s.re → Z s = (s - 1) * NumberField.dedekindZeta F s) ∧
+      (∀ s : ℂ, 0 < s.re → Z s = 0 → s.re = 1 / 2)
+\end{verbatim}
+Here \texttt{NumberField.dedekindZeta F s} is Mathlib's $\sum_{n\ge1}\#\{I\subset\mathcal O_F:\ \N I=n\}\,n^{-s}$,
+the Dedekind zeta function $\zeta_F$. The entire function $Z$ continues $(s-1)\zeta_F(s)$, so every zero of
+$\zeta_F$ with $0<\mathrm{Re}\,s<1$ is a zero of $Z$ and lies on $\mathrm{Re}\,s=\tfrac12$. The statement is
+quantified over \emph{all} number fields, Galois or not; in particular it applies to every $L_n$ and every $FL_n$
+above, which are Galois over $K$ but in general neither Galois nor abelian over $\Q$, nor totally real or CM. We
+write ERH for this statement. Only RH for $\zeta_L$, $L$ a number field, is used below; no Hecke or Artin
+$L$-function enters.
+
+For a number field $L$ write $n_L=[L:\Q]$, $d_L$ for the absolute value of its discriminant and $\pi_L(x)$ for the
+number of prime ideals of $\mathcal O_L$ of norm at most $x$.
+
+\begin{lemma}[Lagarias--Odlyzko]\label{lem:LO}
+There is an absolute constant $c$ such that, if $\zeta_L$ satisfies the Riemann hypothesis, then for $x\ge2$
+\[
+|\pi_L(x)-\Li(x)|\le c\bigl(x^{1/2}\log(d_L x^{n_L})+\log d_L\bigr).
+\]
+\end{lemma}
+This is \cite[Thm.~1.1]{LO77} for the trivial extension $L/L$ (equivalently \cite[\S2.4, Th\'eor\`eme~4]{Se81}).
+
+\begin{lemma}[Hensel]\label{lem:hensel}
+If $L/K$ is a finite Galois extension of number fields and $P(L/K)$ is the set of rational primes below primes of
+$K$ ramified in $L$, then
+$\frac1{n_L}\log d_L\le\frac1{n_K}\log d_K+\log[L:K]+\sum_{q\in P(L/K)}\log q$.
+\end{lemma}
+See \cite[\S1.3, Proposition~5; equivalently \S2.4, (19)]{Se81}.
+
+\begin{proposition}\label{prop:split}
+Assume ERH. Let $W$ be as above and let $T_W$ be the finite set of rational primes below primes in the support of
+some element of $W$. For squarefree $n$ and $x\ge2$, the number $\pi_1(x;L_n/K)$ of primes $\p$ of $K$ with
+$\N\p\le x$, unramified in $L_n$ and split completely in $L_n$, satisfies
+\[
+\pi_1(x;L_n/K)=\frac{\Li(x)}{[L_n:K]}+O_{K,W}\bigl(x^{1/2}\log(nx)\bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+Write $L=L_n$, $D=[L:K]$. By Kummer theory $[L:K(\zeta_n)]\le\#(W/W^n)\le n^{r}\cdot\#W_{\mathrm{tors}}$, so
+$D\le n^{r+1}\#W_{\mathrm{tors}}$. The extension $L/K$ is unramified outside the primes dividing $n$ and the support
+of $W$, so $P(L/K)\subset\{q\mid n\}\cup T_W$ and Lemma~\ref{lem:hensel} gives $\log d_L/n_L\ll_{K,W}\log(2n)$.
+
+A prime $\Pp$ of $L$ with $\N\Pp\le x$ falls into one of three sets: (i) $\N\Pp$ is a prime and $\Pp$ lies over a
+prime $\p$ of $K$ unramified in $L$; (ii) $\N\Pp=q^f$ with $f\ge2$; (iii) $\N\Pp$ is prime and $\p$ is ramified.
+In case (i) $\p$ has degree one and $(\Pp/\p)$ has residue degree one, so, $L/K$ being Galois, $\p$ splits
+completely; conversely each degree-one $\p$ that splits completely gives exactly $D$ primes in (i). There are at
+most $n_L\pi(x^{1/2})\le n_Lx^{1/2}$ primes in (ii) and at most $n_L\#P(L/K)\ll n_L\log(2n)$ in (iii). Primes $\p$
+of $K$ of degree $\ge2$ with $\N\p\le x$ number at most $n_Kx^{1/2}$. Hence
+$\pi_1(x;L/K)=\pi_L(x)/D+O(n_Kx^{1/2}+n_K\log(2n))$. Lemma~\ref{lem:LO}, applicable by ERH for $L$, gives
+$\pi_L(x)/D=\Li(x)/D+O\bigl(n_K x^{1/2}(\log d_L/n_L+\log x)+n_K\log d_L/n_L\bigr)$, and the bound on
+$\log d_L/n_L$ finishes the proof.
+\end{proof}
+
+\section{Proof of Theorem \ref{thm:density}}
+
+We use three unconditional facts from \cite[\S\S2,5]{Le77}.
+
+\begin{enumerate}
+\item[(L1)] \cite[Lemma (2.5)]{Le77} Outside a finite set $B_0$ of primes of $K$ (those dividing $2d_K$ or in the
+support of $W$), $W\to(\OK/\p)^\times$ is surjective if and only if $\p$ splits completely in no $L_\ell$.
+\item[(L2)] \cite[(5.1), (5.2), (5.6), (5.10)]{Le77} There is a finite set $\Lambda$ of primes such that for
+$\ell\notin\Lambda$ one has $[L_\ell:K]=\ell^{r}(\ell-1)$, and $L_\ell$ is linearly disjoint over $K$ from
+$L_d$ for every squarefree $d$ prime to $\ell$. Consequently, with $n_0=\prod_{\ell\in\Lambda}\ell$,
+$[L_n:K]\ge\prod_{\ell\mid n,\ \ell\notin\Lambda}\ell^r(\ell-1)\ge n_0^{-r-1}\,n^{r}\varphi(n)$ for all squarefree $n$.
+\item[(L3)] Since $L_n$ is the compositum of the $L_\ell$, a prime unramified in $L_n$ splits completely in $L_n$ if
+and only if it splits completely in each $L_\ell$, $\ell\mid n$.
+\end{enumerate}
+
+By (L2) and $r\ge1$, $\sum_n 1/[L_n:K]\le n_0^{r+1}\sum_n 1/(n\varphi(n))<\infty$, and for $y\ge2$
+\begin{equation}\label{eq:tail}
+\sum_{\substack{n\ \text{squarefree}\\ \exists\,\ell\mid n,\ \ell>y}}\frac1{[L_n:K]}
+\le n_0^{r+1}\sum_{\ell>y}\frac1{\ell(\ell-1)}\sum_{m}\frac1{m\varphi(m)}\ll\frac1y .
+\end{equation}
+For $F=K$, $C=\{\mathrm{id}\}$, inclusion--exclusion gives $a_n=\sum_{d\mid n}\mu(d)/[L_d:K]$, so
+$a=\sum_n\mu(n)/[L_n:K]$, an absolutely convergent series.
+
+\subsection*{The case $F=K$, $C=\{\mathrm{id}\}$}
+Let $x$ be large and set $\xi_1=\tfrac16\log x$, $\xi_2=x^{1/2}/\log^2x$, $\xi_3=x^{1/2}\log x$. Let
+$N(x)=\#\{\p\in M:\N\p\le x\}$ and let $N_1(x)$ be the number of $\p\notin B_0$ with $\N\p\le x$, not above any
+$\ell\le\xi_1$, that split completely in no $L_\ell$ with $\ell\le\xi_1$. By (L1),
+$N_1(x)-E(x)-O(\xi_1+1)\le N(x)\le N_1(x)+O(\xi_1+1)$, where $E(x)$ is the number of $\p\notin B_0$ with
+$\N\p\le x$ that split completely in some $L_\ell$ with $\ell>\xi_1$.
+
+\emph{Small primes.} Let $P=\prod_{\ell\le\xi_1}\ell$; then $\log P\le 1.02\,\xi_1<\log x$ for large $x$ and $P$ has
+$2^{\pi(\xi_1)}\le 2^{\xi_1}=x^{(\log2)/6}<x^{0.12}$ divisors. By (L3) and inclusion--exclusion over $n\mid P$,
+and Proposition~\ref{prop:split},
+\[
+N_1(x)=\sum_{n\mid P}\mu(n)\Bigl(\frac{\Li(x)}{[L_n:K]}+O(x^{1/2}\log x)\Bigr)+O_{K,W}(\xi_1)
+=\Li(x)\Bigl(a+O\bigl(\tfrac1{\xi_1}\bigr)\Bigr)+O(x^{0.62}),
+\]
+where the term $O_{K,W}(\xi_1)$ accounts for $B_0$, for the primes above rational $\ell\le\xi_1$ and for ramified primes, which the sums over $n$ do not exclude in exactly the same way; we used \eqref{eq:tail} with $y=\xi_1$. So $N_1(x)=a\Li(x)+O(x/\log^2x)$.
+
+\emph{Medium primes, $\xi_1<\ell\le\xi_2$.} For large $x$ all $\ell\in\Lambda$ are $\le\xi_1$. By
+Proposition~\ref{prop:split} and (L2), the number of $\p$ splitting completely in $L_\ell$ is
+$\le\Li(x)/(\ell^r(\ell-1))+O(x^{1/2}\log x)$. Summing,
+$\ll \Li(x)/\xi_1+\pi(\xi_2)x^{1/2}\log x\ll x/\log^2x$. This is the only place, besides the small primes, where
+ERH is used, and it is used for fields of degree up to about $x^{(r+1)/2}$; this is why a fixed zero-free strip
+does not suffice for this argument (Remark~\ref{rem:qrh}).
+
+\emph{Large primes, $\xi_2<\ell\le\xi_3$.} If $\p\notin B_0$ lies over $q\neq\ell$ and splits completely in
+$L_\ell\supset K(\zeta_\ell)$, then $\ell\mid\N\p-1$. Primes of degree $\ge2$ with $\N\p\le x$ number at most
+$n_Kx^{1/2}$ in total. Degree-one primes have $\N\p=q\equiv1\pmod\ell$, at most $n_K$ above each $q$, so by the
+Brun--Titchmarsh inequality \cite{MV73} their number is $\le 2n_K x/((\ell-1)\log(x/\ell))\ll x/(\ell\log x)$.
+By Mertens' theorem
+$\sum_{\xi_2<\ell\le\xi_3}1/\ell=\log(\log\xi_3/\log\xi_2)+O(1/\log x)\ll\log\log x/\log x$, so this range
+contributes $O(x\log\log x/\log^2x)$.
+
+\emph{Very large primes, $\ell>\xi_3$.} Fix $\varepsilon\in W$ of infinite order and write
+$\varepsilon=\alpha/\beta$ with $\alpha\in\OK$, $\beta\in\Z_{>0}$. Let $\p\notin B_0$ split
+completely in $L_\ell$. If $\p\mid\beta$, then $\operatorname{ord}_\p\alpha=\operatorname{ord}_\p\beta>0$ (as $\operatorname{ord}_\p\varepsilon=0$), so $\p\mid\alpha^m-\beta^m$ for every $m\ge1$ and $\p$ is counted below. Otherwise $\varepsilon$ is an $\ell$-th power in $(\OK/\p)^\times$, so
+$\varepsilon^{m}\equiv1\pmod\p$ with $m=(\N\p-1)/\ell<x/\xi_3=x^{1/2}/\log x$. Thus $\p$ divides the nonzero integer
+$\gamma_m=\alpha^m-\beta^m\in\OK$, and $|\N\gamma_m|\le H^{m}$ for some $H=H(\varepsilon)$. A nonzero
+$\gamma\in\OK$ has at most $\log_2|\N\gamma|$ distinct prime divisors, so the number of such $\p$ is
+$\le\sum_{m<x^{1/2}/\log x}m\log_2H\ll x/\log^2x$.
+
+Altogether $E(x)\ll x\log\log x/\log^2x$ and $N(x)=a\Li(x)+O(x\log\log x/\log^2x)$. Since
+$\pi_K(x)\sim\Li(x)$, $M$ has natural density $a$.
+
+\subsection*{General $F$ and $C$}
+This is Lenstra's Lemma (3.2) \cite{Le77}, which Lenstra notes holds equally for natural density
+\cite[p.~203]{Le77}; we give the argument. Let $C''$ be the complement of $C$ in $\Gal(F/K)$,
+$M''=M(K,F,C'',W)$ and $M'=M(K,K,\{\mathrm{id}\},W)$, with densities-to-be $a$, $a''$, $a'$. Then $a'=a+a''$
+\cite[p.~207]{Le77}, and $M'$ differs from the disjoint union $M\cup M''$ by finitely many primes (those ramified in
+$F$). For every squarefree $n$, (L1) shows that, up to a finite set, $M''$ is contained in the set of $\p$
+unramified in $FL_n$ whose Frobenius class in $\Gal(FL_n/K)$ lies in the set counted by $a''_n$; by the
+Chebotarev density theorem the latter has natural density $a''_n$. So the upper natural density of $M''$ is
+$\le\inf_n a''_n=a''$, and likewise that of $M$ is $\le a$. By the case already proved, $M'$ has natural density
+$a'$. Hence the lower density of $M$ is $\ge a'-a''=a$, and $M$ has natural density $a$. \qed
+
+\begin{remark}[Non-vanishing]\label{rem:nonvanish}
+Lenstra's Theorem (4.1) \cite{Le77}, whose proof (\S\S5--7) is unconditional, characterizes $a\neq0$. When
+\begin{equation}\label{eq:47}
+\text{there is no integer } q>1 \text{ with } W\subset K^{\times q},
+\end{equation}
+which holds when $W$ is the unit group of an integrally closed subring of $K$ with infinitely many units
+\cite[(4.7)]{Le77}, it reads: $a\neq0$ if and only if some $\sigma\in C$ satisfies $\sigma|_{L_\ell}\neq\mathrm{id}$
+for every prime $\ell$ with $L_\ell\subset F$. Combined with Theorem~\ref{thm:density} this gives Lenstra's
+Corollary (4.8) without GRH: under \eqref{eq:47}, $M$ is infinite (indeed of positive density) if and only if
+$C\not\subset\bigcup_{\ell:\,L_\ell\subset F}\Gal(F/L_\ell)$.
+\end{remark}
+
+\begin{remark}[Zero-free regions]\label{rem:qrh}
+A zero-free half-plane $\mathrm{Re}\,s>1-\delta$ for all Dedekind zeta functions would give the medium range only
+for $\ell\le x^{\delta'}$ for some $\delta'>0$, and the Brun--Titchmarsh bound for
+$x^{\delta'}<\ell\le x^{1/2}/\log^2x$ is of the same order as the main term. The quasi-Riemann-hypothesis results
+of 2026 (Grobner \cite{Gr26}, Blem \cite{Bl26}) instead use family-specific lower-bound sieves and reach special
+families of fields. The full ERH for every $\zeta_{L_n}$ is what the general theorem uses here.
+\end{remark}
+
+\section{Proof of Theorem A}
+
+We follow Lenstra's proof of \cite[Thm.~(9.1)]{Le77}, pp.~219--223, which uses the generalized Riemann
+hypothesis only through Lenstra's Corollary (4.8); by Remark~\ref{rem:nonvanish} that corollary now holds
+unconditionally relative to ERH. We recall the structure.
+
+If $R_S$ is Euclidean, Samuel's results \cite[\S4, Prop.~12]{Sa71} show that its smallest algorithm satisfies
+$\theta(x)\ge\sum_{\p\notin S}\mathrm{ord}_\p(x)n_\p$, so it suffices to show that the right-hand side, call it
+$\theta$, is a Euclidean algorithm. Let $b,c\in R_S$, $c\neq0$; dividing by a greatest common divisor we may assume
+$(b,c)=1$, and we may assume $2\le\#S<\infty$. Indeed, if $S$ is infinite, choose a finite $S'\subset S$ with $\#S'\ge2$
+containing the (finitely many) primes of $S$ needed to kill the finite class group of $\OK$, the supports of $b$ and $c$, and
+enough further primes that the finitely many $S$-units used below have the same reduction images at the primes dividing $c$.
+Then $R_{S'}$ is a PID, $\theta_S(c)=\theta_{S'}(c)$ and $\theta_S(r)\le\theta_{S'}(r)$ for $r\in R_{S'}\subset R_S$, so a
+remainder found in $R_{S'}$ serves in $R_S$. We need $r\in b+R_Sc$ with $r=0$ or $\theta(r)<\theta(c)$. If $\theta(c)=0$, $c$ is a unit. If
+$\theta(c)=1$, $c$ is a prime with $n_{(c)}=1$ and a unit $r\equiv b$ exists. If $\theta(c)\ge3$, the class
+$b+R_Sc$ contains a prime element $r$ (Hecke's theorem on primes in ray classes), and $\theta(r)\le2$. If
+$\theta(c)=2$ it suffices to find a prime element $r\in b+R_Sc$ with $n_{(r)}=1$. Let $F$ be the $S$-ray class
+field of $K$ modulo $R_Sc$; then $\Gal(F/K)\cong(R_S/R_Sc)^\times/\mathrm{im}(R_S^\times)$, and with $\sigma$ the
+element corresponding to $b$, the required primes are the primes of
+$M(K,F,\{\sigma\},R_S^\times)$. Here $W=R_S^\times$ has rank $\#S-1\ge1$ and satisfies \eqref{eq:47}. By
+Remark~\ref{rem:nonvanish} this set is infinite unless $\sigma\in\Gal(F/L_\ell)$ for some $\ell$ with
+$L_\ell\subset F$, and Lenstra's unconditional argument \cite[(9.11)--(9.15)]{Le77} (ramification of $L_\ell$ and
+$F$ above $\ell$, the three possibilities for $R_Sc$ when $\theta(c)=2$, and Kummer theory) shows that in that case
+$\sigma=\mathrm{id}$, so $b+R_Sc$ contains a unit $r$ with $\theta(r)=0$. This proves Theorem A.
+
+For $S=S_\infty$, $\#S\ge2$ means that $\OK^\times$ is infinite, and a Euclidean domain is a PID; this gives the last
+sentence. \qed
+
+\section{Proof of Theorem B}
+
+If $\mathfrak c$ is Euclidean then $[\mathfrak c]$ generates $\mathrm{Cl}_K$ \cite[Thm.~(1.6)]{Le79}; this needs no
+hypothesis. Conversely suppose $[\mathfrak c]$ generates $\mathrm{Cl}_K$. We use Graves's unconditional criterion
+\cite[Thm.~2]{Gr13}: if $\OK^\times$ is infinite, $[\mathfrak c]$ generates $\mathrm{Cl}_K$, and
+\begin{equation}\label{eq:graves}
+\#\{\p:\ \N\p\le x,\ [\p]=[\mathfrak c],\ \OK^\times\to(\OK/\p)^\times\ \text{surjective}\}\gg\frac{x}{\log^2x},
+\end{equation}
+then $\mathfrak c$ is Euclidean.
+
+Let $H$ be the Hilbert class field of $K$ and $\sigma\in\Gal(H/K)$ the image of $[\mathfrak c]$ under the Artin
+isomorphism $\mathrm{Cl}_K\cong\Gal(H/K)$, so that $(\p,H/K)=\sigma$ if and only if $[\p]=[\mathfrak c]$. With
+$W=\OK^\times$ (rank $\ge1$, satisfying \eqref{eq:47}), the set in \eqref{eq:graves} contains
+$M(K,H,\{\sigma\},\OK^\times)$ up to finitely many primes. By Theorem~\ref{thm:density} and
+Remark~\ref{rem:nonvanish} it suffices to check that $\sigma|_{L_\ell}\neq\mathrm{id}$ for every prime $\ell$ with
+$L_\ell\subset H$. For such $\ell$, $L_\ell\neq K$, because $\OK^\times$ contains an element of infinite order
+that is not an $\ell$-th power in $K$ (an element of a basis of $\OK^\times$ modulo torsion is not an $\ell$-th
+power of a unit, and an $\ell$-th root in $K$ of a unit is a unit). The Artin map $\mathrm{Cl}_K\to\Gal(L_\ell/K)$
+is surjective and $[\mathfrak c]$ generates $\mathrm{Cl}_K$, so $\sigma|_{L_\ell}$ generates the nontrivial group
+$\Gal(L_\ell/K)$; hence $\sigma|_{L_\ell}\neq\mathrm{id}$. Therefore $M(K,H,\{\sigma\},\OK^\times)$ has positive
+natural density, which gives \eqref{eq:graves} with $x/\log x$ in place of $x/\log^2x$. \qed
+
+\section{Consequences and an illustration}
+
+\begin{corollary}
+Let $K$ be a number field with $\OK^\times$ infinite.
+(a) If $\OK$ is a UFD, it is Euclidean, with smallest algorithm $\theta$ as in Theorem~A. In particular the
+possible exceptional real quadratic and cyclic cubic fields in Narkiewicz's theorem \cite{Na07} do not exist
+(already proved by Grobner \cite{Gr26} by another route).
+(b) For every finite set $S\supset S_\infty$ with $R_S$ a PID, $R_S$ is Euclidean; for example
+$\OK[\tfrac1m]$ is Euclidean for every imaginary quadratic $K$ of class number one and every integer $m>1$
+(here $\#S\ge2$).
+(c) If $\mathrm{Cl}_K$ is cyclic, every generator class is Euclidean.
+\end{corollary}
+
+\emph{Illustration (not evidence).} For $K=\Q(\sqrt{14})$, $\varepsilon=15+4\sqrt{14}$, the script
+\texttt{verify/check.py} counts split primes $q\le2\cdot10^6$ at which $\varepsilon$ is a primitive root
+modulo a prime above $q$: $27{,}917$ of $74{,}437$ ($0.375$), with none for $q\equiv\pm1\pmod 8$ and about $0.73$
+and $0.77$ for $q\equiv3,5\pmod8$. The vanishing classes come from $2\varepsilon=(4+\sqrt{14})^2$: $\varepsilon$
+is a square modulo $\p$ whenever $2$ is. This is the kind of entanglement among the $L_\ell$ (here
+$L_2\subset K(\zeta_8)$) that Lenstra's density $a$ accounts for, and it is why $\Z[\sqrt{14}]$ was long the
+test case \cite{Ha04,Ca26}.
+
+\section{Dependencies and status}
+
+\begin{itemize}
+\item \emph{Input.} \texttt{ExtendedRiemannHypothesis.Statement}, published 7 December 2026 by Alp\"oge;
+proved in the release of 12/14 December 2026 \cite{AAC}. Readable edition used here:
+\url{https://github.com/AndrewVSutherland/alpoge-anon-claude} at commit
+\texttt{d4095ece07abc1a29b3b774a14932f72dc158b13}; statement file
+\texttt{statements/ExtendedRiemannHypothesis.lean} (SHA-256 \texttt{babfb014\ldots c477f}); proof
+\texttt{projects/14-l-function-zeros/src/Statements/ExtendedRiemannHypothesisProvedB.lean} (SHA-256
+\texttt{15ecd741\ldots aad8}); Lean v4.34.1, Mathlib \texttt{d13f23b7}. The edition's \texttt{VERIFICATION.md}
+reports that the proof passes all its checks and depends only on \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. A written account is Hexagon 2612.04370. We did not rebuild the Lean project.
+\item \emph{What is proved here.} Proposition~\ref{prop:split} and Theorem~\ref{thm:density} are derived from the
+statement above, Lagarias--Odlyzko, Hensel's bound, Brun--Titchmarsh, Chebotarev, Mertens and Lenstra's
+unconditional algebra. Theorems A and B then follow from Lenstra's and Graves's unconditional arguments. No new
+idea is claimed; the content is the check that the published hypotheses are exactly covered.
+\item \emph{Not covered.} We have not read Weinberger \cite{We73} or Cooke--Weinberger \cite{CW75}. In
+particular we do not claim the division-chain theorems of \cite{CW75}; we believe they follow in the same way, but
+we have not checked their hypotheses. Theorem~B is proved for $S=S_\infty$ only, since Graves's criterion is
+stated for $\OK$.
+\item \emph{Status.} Nothing here, and nothing it depends on from 2026, is refereed. The theorems are
+unconditional only relative to the correctness of the Lean development and the fidelity of its ERH statement to
+the classical ERH (which we checked for the definition of $\zeta_F$ and the quantifiers). No priority is claimed;
+prior partial results are \cite{HM04,MP13,Gr26,Bl26}.
+\end{itemize}
+
+\begin{thebibliography}{99}
+\bibitem{AAC} L.~Alp\"oge, Anonymous, Claude, Lean proofs of 41 statements (statements 7 Dec.~2026, proofs
+12--14 Dec.~2026); readable edition by A.~V.~Sutherland,
+\url{https://github.com/AndrewVSutherland/alpoge-anon-claude}.
+\bibitem{Bl26} M.~Blem, The Euclidean algorithm in solvable number fields of prime degree, preprint, Zenodo
+(14 Oct.~2026), doi:\href{https://doi.org/10.5281/zenodo.23373238}{10.5281/zenodo.23373238}.
+\bibitem{Ca26} D.~A.~Cardon, The exact Euclidean window of $\Z[\sqrt{14}]$, arXiv:2610.24309.
+\bibitem{CW75} G.~Cooke, P.~J.~Weinberger, On the construction of division chains in algebraic number rings, with
+applications to $SL_2$, Comm. Algebra 3 (1975), 481--524. doi:\href{https://doi.org/10.1080/00927877508822057}{10.1080/00927877508822057}.
+\bibitem{Gr13} H.~Graves, Growth results and Euclidean ideals, J. Number Theory 133 (2013), 2756--2769;
+arXiv:1008.2479. doi:\href{https://doi.org/10.1016/j.jnt.2012.12.016}{10.1016/j.jnt.2012.12.016}.
+\bibitem{Gr26} H.~Grobner, All totally real abelian number fields of class number one are Euclidean,
+arXiv:2610.24900v3 (3 Dec.~2026).
+\bibitem{Ha04} M.~Harper, $\Z[\sqrt{14}]$ is Euclidean, Canad. J. Math. 56 (2004), 55--70. doi:\href{https://doi.org/10.4153/CJM-2004-003-9}{10.4153/CJM-2004-003-9}.
+\bibitem{HM04} M.~Harper, M.~R.~Murty, Euclidean rings of algebraic integers, Canad. J. Math. 56 (2004), 71--76. doi:\href{https://doi.org/10.4153/CJM-2004-004-5}{10.4153/CJM-2004-004-5}.
+\bibitem{LO77} J.~C.~Lagarias, A.~M.~Odlyzko, Effective versions of the Chebotarev density theorem, in: Algebraic
+Number Fields (A.~Fr\"ohlich, ed.), Academic Press, 1977, 409--464.
+\bibitem{Le77} H.~W.~Lenstra, Jr., On Artin's conjecture and Euclid's algorithm in global fields, Invent. Math.
+42 (1977), 201--224. doi:\href{https://doi.org/10.1007/BF01389788}{10.1007/BF01389788}.
+\bibitem{Le79} H.~W.~Lenstra, Jr., Euclidean ideal classes, Ast\'erisque 61 (1979), 121--131.
+\bibitem{MV73} H.~L.~Montgomery, R.~C.~Vaughan, The large sieve, Mathematika 20 (1973), 119--134. doi:\href{https://doi.org/10.1112/S0025579300004708}{10.1112/S0025579300004708}.
+\bibitem{MP13} M.~R.~Murty, K.~L.~Petersen, The Euclidean algorithm for number fields and primitive roots, Proc.
+Amer. Math. Soc. 141 (2013), 181--190. doi:\href{https://doi.org/10.1090/S0002-9939-2012-11327-9}{10.1090/S0002-9939-2012-11327-9}.
+\bibitem{Na07} W.~Narkiewicz, Euclidean algorithm in small Abelian fields, Funct. Approx. Comment. Math. 37
+(2007), 337--340. doi:\href{https://doi.org/10.7169/facm/1229619657}{10.7169/facm/1229619657}.
+\bibitem{Sa71} P.~Samuel, About Euclidean rings, J. Algebra 19 (1971), 282--301. doi:\href{https://doi.org/10.1016/0021-8693(71)90110-4}{10.1016/0021-8693(71)90110-4}.
+\bibitem{Se81} J.-P.~Serre, Quelques applications du th\'eor\`eme de densit\'e de Chebotarev, Publ. Math. IH\'ES
+54 (1981), 123--201. doi:\href{https://doi.org/10.1007/BF02698692}{10.1007/BF02698692}.
+\bibitem{We73} P.~J.~Weinberger, On Euclidean rings of algebraic integers, in: Analytic Number Theory, Proc.
+Sympos. Pure Math. 24, Amer. Math. Soc., 1973, 321--332. doi:\href{https://doi.org/10.1090/pspum/024/0337902}{10.1090/pspum/024/0337902}.
+\end{thebibliography}
+
+\bigskip
+\noindent\emph{License.} This text is dedicated to the public domain under CC0 1.0.
+
+\end{document}

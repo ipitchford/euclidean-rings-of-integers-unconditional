@@ -1,0 +1,6 @@
+X = 2000000: split primes 74437, eps primitive at 27917 (0.3750)
+  q = 1 mod 8: 0/18495 = 0.0000
+  q = 3 mod 8: 13622/18663 = 0.7299
+  q = 5 mod 8: 14295/18639 = 0.7669
+  q = 7 mod 8: 0/18640 = 0.0000
+self-checks passed
